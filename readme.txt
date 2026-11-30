@@ -1,14 +1,17 @@
 === Exclude Pages ===
+Requires PHP: 8.3.28
 Contributors: simonwheatley
 Donate link: http://www.simonwheatley.co.uk/wordpress/
 Tags: get_pages, navigation, menu, exclude pages, hide pages
-Requires at least: 2.2.3
-Tested up to: 3.4
-Stable tag: 1.92
+Requires at least: 6.8.3
+Tested up to: 7.1.5
+Stable tag: 1.92.0.1
 
 This plugin adds a checkbox, “include this page in menus”, uncheck this to exclude pages from the page navigation that users see on your site.
 
 == Description ==
+
+Afterware updated this readme on 2026-11-17. This is an independent Afterware-maintained fork. It is not endorsed by or affiliated with the original author.
 
 This plugin adds a checkbox, “include this page in menus”, uncheck this to exclude pages from the page navigation that users see on your site.
 

@@ -1,9 +1,13 @@
 <?php
 /*
-Plugin Name: Exclude Pages from Navigation
-Plugin URI: http://wordpress.org/extend/plugins/exclude-pages/
+Plugin Name: Exclude Pages from Navigation (Afterware maintained)
+Plugin URI: https://afterware.io/plugins/exclude-pages
 Description: Provides a checkbox on the editing page which you can check to exclude pages from the primary navigation. IMPORTANT NOTE: This will remove the pages from any "consumer" side page listings, which may not be limited to your page navigation listings.
-Version: 1.92
+Version: 1.92.0.1
+Afterware Changes: Modified by Afterware on 2026-11-17.
+Update URI: https://updates.afterware.io/exclude-pages
+Requires at least: 6.8.3
+Requires PHP: 8.3.28
 Author: Simon Wheatley
 Author URI: http://simonwheatley.co.uk/wordpress/
 
@@ -89,18 +93,14 @@ function ep_exclude_pages( $pages ) {
  * @author Simon Wheatley
  **/
 function ep_ancestor_excluded( $page, $excluded_ids, $pages ) {
-	$parent = & ep_get_page( $page->post_parent, $pages );
-	// Is there a parent?
-	if ( ! $parent )
-		return false;
-	// Is it excluded?
-	if ( in_array( $parent->ID, $excluded_ids ) )
-		return (int) $parent->ID;
-	// Is it the homepage?
-	if ( $parent->ID == 0 )
-		return false;
-	// Otherwise we have another ancestor to check
-	return ep_ancestor_excluded( $parent, $excluded_ids, $pages );
+	// A filtered page list may omit the parent. WordPress resolves the complete
+	// ancestor chain, including when only descendants were requested.
+	foreach ( get_post_ancestors( $page ) as $ancestor_id ) {
+		if ( in_array( $ancestor_id, $excluded_ids ) ) {
+			return (int) $ancestor_id;
+		}
+	}
+	return false;
 }
 
 /**

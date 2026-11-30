@@ -1,0 +1,18 @@
+schema_version: 1
+slug: exclude-pages
+name: "exclude-pages — Afterware"
+upstream:
+  source: https://wordpress.org/plugins/exclude-pages/
+  last_version: "1.92"
+  branch: upstream
+main_file: exclude_pages.php
+requires:
+  php: "8.3.28"
+  wp: "6.8.3"
+build:
+  include: [SOURCE.md, CHANGELOG.md]
+  exclude: [tests]
+  js: none
+tests:
+  php: ["8.3.28", "8.3.33", "8.4.27", "8.6.0"]
+  wp: ["6.8.3", "7.1", "7.1.4", "7.1.5"]
